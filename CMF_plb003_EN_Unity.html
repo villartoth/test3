@@ -1,5 +1,5 @@
-<!DOCTYPE html><html><head><script>window.__unityKind="cocos";window.__unityStore="https://play.google.com/store/apps/details?id=com.color.match.freeflow.loop.gp";window.__unityIOS="";(function(){'use strict';
-var sdk=window.mraid,open=sdk&&sdk.open&&sdk.open.bind(sdk),ready=!sdk,visible=!sdk,loaded=false,started=false,last=null,downCount=0,gesture=0,lastOpen=0,pendingBoot=null,contexts=[];
+<!DOCTYPE html><html><head><script src="mraid.js"></script><script>window.__unityKind="cocos";window.__unityStore="https://play.google.com/store/apps/details?id=com.color.match.freeflow.loop.gp";window.__unityIOS="";(function(){'use strict';
+var sdk=window.mraid,ready=!sdk,visible=!sdk,loaded=false,started=false,last=null,downCount=0,gesture=0,lastOpen=0,pendingBoot=null,contexts=[];
 var nativeOpen=window.open.bind(window),raf=window.requestAnimationFrame.bind(window),caf=window.cancelAnimationFrame.bind(window),waiting=new Map(),nextFrame=1;
 function active(){return ready&&visible&&!document.hidden;}
 window.__unityActive=active;
@@ -16,8 +16,8 @@ function sync(){var on=active();if(pendingBoot&&on){var f=pendingBoot;pendingBoo
 window.__unityBoot=function(f){pendingBoot=f;sync();};window.gameReady=function(){loaded=true;sync();};window.gameEnd=function(){};
 window.addEventListener('luna:build',function(){loaded=true;sync();});
 window.addEventListener('luna:started',function(){started=true;last=null;sync();});
-window.install=function(){if(!active()||downCount<2||Date.now()-gesture>1000||Date.now()-lastOpen<800)return;lastOpen=Date.now();var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),url=ios&&window.__unityIOS?window.__unityIOS:window.__unityStore;if(open)open(url);else nativeOpen(url,'_blank','noopener');};
-window.open=function(){window.install();return null;};if(sdk&&sdk.open)sdk.open=window.install;
+window.install=function(){if(!active()||downCount<2||Date.now()-gesture>1000||Date.now()-lastOpen<800)return;lastOpen=Date.now();var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),url=ios&&window.__unityIOS?window.__unityIOS:window.__unityStore;if(window.mraid&&typeof mraid.open==='function')mraid.open(url);else nativeOpen(url,'_blank','noopener');};
+window.open=function(){window.install();return null;};
 window.addEventListener(window.PointerEvent?'pointerdown':'touchstart',function(e){if(e.isTrusted&&active()){downCount++;gesture=Date.now();sync();}},true);
 window.addEventListener(window.PointerEvent?'pointerup':'touchend',function(e){if(e.isTrusted&&active())gesture=Date.now();},true);
 function check(){if(sdk){try{if(sdk.getState()!=='loading')ready=true;if(!window.__unityViewEvent&&sdk.isViewable)visible=!!sdk.isViewable();if(sdk.getState()==='hidden')visible=false;}catch(e){}}sync();}
